@@ -14,7 +14,7 @@ body{
   display:flex;flex-direction:column;
 }
 
-/* SPLASH SCREEN (VIDEO STYLE) */
+/* SPLASH SCREEN */
 .splash{
   position:fixed;inset:0;z-index:999;
   background:radial-gradient(circle at top,#14315c,#070d19 78%);
@@ -88,6 +88,26 @@ iframe{
   transform:translateY(-58px);
   border:0;display:block;
 }
+
+/* FALLBACK BOX IF EMBED BLOCKED */
+.fallback-box{
+  display:none;
+  position:absolute;inset:0;
+  background:radial-gradient(circle at top,#14315c,#070d19 78%);
+  color:#ffffff;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;gap:14px;
+}
+.fallback-box.show{display:flex}
+.fallback-box h2{font-size:21px;font-weight:800}
+.fallback-box p{font-size:13.5px;color:#cbd5e1;max-width:340px;line-height:1.5}
+.open-btn{
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#070d19;text-decoration:none;
+  padding:12px 22px;border-radius:12px;
+  font-size:14px;font-weight:900;
+  box-shadow:0 8px 22px rgba(245,158,11,.35);
+}
 </style>
 </head>
 <body>
@@ -107,10 +127,18 @@ iframe{
 
 <section class="frame-box">
   <iframe
+    id="targetFrame"
     src="https://all.codewithvivek.qzz.io/eduteria"
     title="Study Orbit • EduTeria"
     allow="fullscreen; autoplay">
   </iframe>
+
+  <div class="fallback-box" id="fallbackBox">
+    <div style="font-size:44px">📚</div>
+    <h2>EduTeria Portal</h2>
+    <p>Is source ka preview frame ke andar block ho raha hai. Neeche button se direct open karein.</p>
+    <a class="open-btn" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener">Open EduTeria ↗</a>
+  </div>
 </section>
 
 <script>
@@ -121,6 +149,19 @@ window.addEventListener("load",()=>{
     s.classList.add("hide");
     setTimeout(()=>{s.style.display="none";},350);
   },1150);
+
+  // Agar frame cross-origin restriction ki wajah se blank/blocked dikhe toh fallback dikhayein
+  setTimeout(()=>{
+    const frame=document.getElementById("targetFrame");
+    try{
+      const doc=frame.contentDocument || frame.contentWindow.document;
+      if(!doc || !doc.body || doc.body.innerHTML.trim()===""){
+        document.getElementById("fallbackBox").classList.add("show");
+      }
+    }catch(e){
+      // Cross-origin hone par height/content check nahi ho pata; agar visual issue aaye toh fallback ka link use kar sakte hain
+    }
+  },2600);
 });
 </script>
 </body>
