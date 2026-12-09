@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050c1a">
-<title>STUDY ORBIT • Mission Jeet</title>
+<meta name="theme-color" content="#071126">
+<title>🐼 STUDY ORBIT 🐼 • Mission Jeet</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  background:#050c1a;
+  background:#071126;
   color:#ffffff;
   height:100dvh;
   width:100vw;
@@ -18,100 +18,68 @@ body{
   flex-direction:column;
 }
 
-/* NEXUS STYLE HEADER */
-.orbit-header{
+/* CLEAN TOP BAR */
+.topbar{
   position:relative;
-  z-index:50;
-  background:linear-gradient(180deg,#08152d 0%,#050c1a 100%);
-  border-bottom:1px solid rgba(59,130,246,.22);
-  padding:10px 14px;
+  z-index:30;
+  background:linear-gradient(180deg,#0d1f42 0%,#071126 100%);
+  border-bottom:1px solid rgba(59,130,246,.24);
+  padding:11px 16px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:12px;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
 }
-.orbit-brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  text-decoration:none;
-  min-width:0;
-}
-.orbit-badge{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:#0b1c3d;
-  border:1.5px solid #3b82f6;
-  color:#ffffff;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.5px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  box-shadow:0 0 14px rgba(37,99,235,.35);
-}
-.orbit-text{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-}
-.orbit-name{
+.brand-title{
   font-size:16px;
   font-weight:900;
-  letter-spacing:.8px;
-  color:#ffffff;
-  line-height:1.15;
-  white-space:nowrap;
-}
-.orbit-sub{
-  font-size:9.5px;
-  font-weight:700;
   letter-spacing:1.4px;
-  color:#94a3b8;
-  margin-top:2px;
+  color:#ffffff;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   white-space:nowrap;
 }
-.orbit-tg{
-  background:#0d2247;
-  color:#60a5fa;
+.tg-pill{
+  background:linear-gradient(135deg,#229ED9,#1677b8);
+  color:#ffffff;
   text-decoration:none;
-  padding:8px 14px;
+  padding:8px 16px;
   border-radius:999px;
-  border:1px solid rgba(59,130,246,.45);
   font-size:13px;
   font-weight:700;
   display:inline-flex;
   align-items:center;
   gap:6px;
+  box-shadow:0 4px 14px rgba(34,158,217,.35);
   white-space:nowrap;
   flex-shrink:0;
   transition:.2s ease;
 }
-.orbit-tg:hover{
-  background:#15346b;
-  color:#93c5fd;
+.tg-pill:hover{
+  filter:brightness(1.08);
 }
-.orbit-tg svg{
+.tg-pill svg{
   width:15px;
   height:15px;
-  fill:currentColor;
+  fill:#ffffff;
   flex-shrink:0;
 }
 
 /* CONTENT FRAME */
-.frame-wrap{
+.frame-box{
   position:relative;
   flex:1;
   width:100%;
   overflow:hidden;
-  background:#050c1a;
+  background:#071126;
 }
 iframe{
   width:100%;
-  height:calc(100% + 56px);
-  transform:translateY(-56px);
+  height:calc(100% + 58px);
+  transform:translateY(-58px);
   border:0;
   display:block;
 }
@@ -119,30 +87,24 @@ iframe{
 </head>
 <body>
 
-<header class="orbit-header">
-  <a class="orbit-brand" href="https://study-orbit-eta.vercel.app/">
-    <span class="orbit-badge">SO</span>
-    <span class="orbit-text">
-      <span class="orbit-name">STUDY ORBIT</span>
-      <span class="orbit-sub">FREE EDUCATION • LEARN &amp; GROW</span>
-    </span>
-  </a>
+<header class="topbar">
+  <a class="brand-title" href="https://study-orbit-eta.vercel.app/">🐼 STUDY ORBIT 🐼</a>
 
-  <a class="orbit-tg" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener">
+  <a class="tg-pill" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
     </svg>
-    <span>Telegram</span>
+    <span>Telegram ↗</span>
   </a>
 </header>
 
-<main class="frame-wrap">
+<section class="frame-box">
   <iframe
     src="https://elitestudys.xyz/app/95f2035a-dedf-4980-95b9-96983227ac33"
     title="STUDY ORBIT • Mission Jeet"
     allow="fullscreen; autoplay; clipboard-write">
   </iframe>
-</main>
+</section>
 
 </body>
 </html>
