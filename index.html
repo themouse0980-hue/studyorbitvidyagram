@@ -1,162 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#060d1f">
-<title>STUDY ORBIT 🐼 • Elite Studys</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-  background:#060d1f;
-  color:#ffffff;
-  height:100vh;
-  width:100vw;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐼 STUDY ORBIT 🐼</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-/* TOP BAR MATCHING REFERENCE STYLE */
-.topbar{
-  position:relative;
-  z-index:30;
-  background:linear-gradient(180deg,#0b1630 0%,#060d1f 100%);
-  border-bottom:1px solid rgba(148,163,184,.18);
-  padding:10px 14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  box-shadow:0 6px 20px rgba(0,0,0,.45);
-}
+    body {
+      background-color: #050b18;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
 
-/* LEFT: TELEGRAM BUTTON */
-.tg-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:8px 14px;
-  border-radius:999px;
-  background:rgba(15,27,56,.95);
-  border:1px solid rgba(96,165,250,.32);
-  color:#e2e8f0;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:700;
-  white-space:nowrap;
-  flex-shrink:0;
-  transition:.2s ease;
-}
-.tg-btn:hover{
-  background:rgba(37,99,235,.22);
-  border-color:#60a5fa;
-  color:#ffffff;
-}
-.tg-btn svg{
-  width:15px;
-  height:15px;
-  fill:#60a5fa;
-  flex-shrink:0;
-}
+    /* Top Header Bar */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(8, 17, 36, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(10px);
+    }
 
-/* CENTER: STUDY ORBIT 🐼 TITLE */
-.brand-box{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  min-width:0;
-  flex:1;
-}
-.brand-title{
-  font-size:15px;
-  font-weight:900;
-  letter-spacing:1.2px;
-  color:#ffffff;
-  text-decoration:none;
-  white-space:nowrap;
-  line-height:1.15;
-}
-.brand-sub{
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:1.4px;
-  color:#94a3b8;
-  text-transform:uppercase;
-  margin-top:2px;
-  white-space:nowrap;
-}
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-/* RIGHT: PANDA LOGO */
-.panda-badge{
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  background:rgba(15,27,56,.95);
-  border:1px solid rgba(148,163,184,.28);
-  display:grid;
-  place-items:center;
-  font-size:20px;
-  flex-shrink:0;
-  box-shadow:0 4px 12px rgba(0,0,0,.35);
-}
+    .menu-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
 
-/* FRAME AREA */
-.frame-box{
-  position:relative;
-  flex:1;
-  width:100%;
-  overflow:hidden;
-  background:#060d1f;
-}
-iframe{
-  width:100%;
-  height:calc(100% + 58px);
-  transform:translateY(-58px);
-  border:0;
-  display:block;
-}
+    .brand-logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      border: 1.5px solid #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
 
-@media(max-width:420px){
-  .topbar{padding:9px 10px;gap:8px}
-  .tg-btn{padding:7px 11px;font-size:12px;gap:5px}
-  .brand-title{font-size:13.5px;letter-spacing:.9px}
-  .brand-sub{font-size:8px;letter-spacing:1px}
-  .panda-badge{width:33px;height:33px;font-size:18px}
-}
-</style>
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #172554;
+      border: 1px solid #2563eb;
+      color: #60a5fa;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .tg-btn:hover {
+      background: #1e3a8a;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #0b1936 0%, #091226 100%);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .session-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #60a5fa;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .hero-card h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #0d172a;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* Status & Refresh Row */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .refresh-btn {
+      background: #0d172a;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Batch Card */
+    .batch-card {
+      background: #0a1324;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .batch-poster {
+      position: relative;
+      background: radial-gradient(circle at top, #991b1b, #2b0606 75%);
+      padding: 24px 16px;
+      text-align: center;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .badge-trending {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #f59e0b;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      text-align: right;
+      line-height: 1.1;
+    }
+
+    .old-price {
+      font-size: 11px;
+      color: #fca5a5;
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .new-price {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .poster-title {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fef08a;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      margin-top: 8px;
+    }
+
+    .poster-sub {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .batch-body {
+      padding: 16px;
+    }
+
+    .batch-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .batch-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .free-access {
+      font-size: 12px;
+      font-weight: 800;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+
+    .sub-access {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .enroll-btn {
+      background: #172554;
+      border: 1px solid #2563eb;
+      color: #93c5fd;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .study-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+    }
+
+    .study-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #070f20;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-item.active {
+      color: #60a5fa;
+    }
+  </style>
 </head>
 <body>
 
-<header class="topbar">
-  <!-- LEFT SIDE: TELEGRAM LINK -->
-  <a class="tg-btn" id="tgLink" href="https://t.me/+kc5uj7NO3GYxMDE1" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-    </svg>
-    <span>Telegram</span>
-  </a>
+  <!-- Top Header with Title & Left/Side Telegram Link -->
+  <header class="top-header">
+    <div class="brand-left">
+      <button class="menu-btn" aria-label="Menu" onclick="alert('🐼 STUDY ORBIT 🐼')">&#9776;</button>
+      <div class="brand-logo-circle">SO</div>
+      <div class="brand-title-wrap">
+        <span class="brand-title">🐼 STUDY ORBIT 🐼</span>
+        <span class="brand-subtitle">FREE EDUCATION · LEARN &amp; GROW</span>
+      </div>
+    </div>
 
-  <!-- TITLE: STUDY ORBIT 🐼 -->
-  <div class="brand-box">
-    <a class="brand-title" href="https://study-orbit-eta.vercel.app/">STUDY ORBIT 🐼</a>
-    <span class="brand-sub">Learn • Practice • Grow</span>
-  </div>
+    <div class="header-actions">
+      <a
+        class="tg-btn"
+        href="https://t.me/+kc5uj7NO3GYxMDE1"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Join Telegram"
+      >
+        <span>&#9992;</span>
+        <span>Telegram</span>
+      </a>
+    </div>
+  </header>
 
-  <!-- RIGHT SIDE: PANDA LOGO -->
-  <div class="panda-badge" aria-label="Study Orbit Panda">🐼</div>
-</header>
+  <main class="container">
+    <!-- Hero Card -->
+    <section class="hero-card">
+      <div class="session-pill">&#10024; 2026–2027 ACADEMIC SESSIONS</div>
+      <h1>Explore All Batches</h1>
+      <p>Unlock top-tier educational content, live classes, and high-quality study materials designed exclusively for your success.</p>
+    </section>
 
-<section class="frame-box">
-  <iframe
-    src="https://elitestudys.xyz/app/95f2035a-dedf-4980-95b9-96983227ac33"
-    title="Study Orbit • Elite Studys"
-    allow="fullscreen; autoplay">
-  </iframe>
-</section>
+    <!-- Category Filters -->
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterBatches('ALL', this)">ALL COURSES</button>
+      <button class="filter-btn" onclick="filterBatches('JEE', this)">JEE BATCHES</button>
+      <button class="filter-btn" onclick="filterBatches('NEET', this)">NEET BATCHES</button>
+    </div>
 
+    <!-- Batch Counter & Refresh -->
+    <div class="status-row">
+      <span id="batchCountText">Showing 1 batch</span>
+      <button class="refresh-btn" onclick="refreshPage()">&#8635; REFRESH</button>
+    </div>
+
+    <!-- Batch Card -->
+    <article class="batch-card" data-category="JEE">
+      <div class="batch-poster">
+        <span class="badge-trending">TRENDING</span>
+        <div class="price-tag">
+          <span class="old-price">&#8377;4999/-</span>
+          <span class="new-price">&#8377;4499/-</span>
+        </div>
+        <div class="poster-title">DRONA</div>
+        <div class="poster-sub">&#9201; 365 DAYS VALIDITY · CLASS 11 JEE</div>
+      </div>
+
+      <div class="batch-body">
+        <div class="batch-title">Drona JEE class 11th</div>
+        <div class="batch-meta-row">
+          <div>
+            <div class="free-access">FREE ACCESS</div>
+            <div class="sub-access">Full Course Access</div>
+          </div>
+          <button class="enroll-btn" onclick="toggleEnroll(this)">+ Enroll</button>
+        </div>
+        <a
+          class="study-btn"
+          href="https://elitestudys.xyz/app/95f2035a-dedf-4980-95b9-96983227ac33"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LET'S STUDY &#9654;
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a class="nav-item active" href="#batches">
+      <span>&#9638;</span>
+      <span>BATCHES</span>
+    </a>
+    <a class="nav-item" href="#enrolled">
+      <span>&#128214;</span>
+      <span>ENROLLED</span>
+    </a>
+    <a
+      class="nav-item"
+      href="https://t.me/+kc5uj7NO3GYxMDE1"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>&#9992;</span>
+      <span>TELEGRAM</span>
+    </a>
+  </nav>
+
+  <script>
+    function filterBatches(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const cards = document.querySelectorAll('.batch-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'ALL' || cardCat === category) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('batchCountText').textContent =
+        `Showing ${visibleCount} ${visibleCount === 1 ? 'batch' : 'batches'}`;
+    }
+
+    function toggleEnroll(btn) {
+      if (btn.textContent === '+ Enroll') {
+        btn.textContent = '✓ Enrolled';
+        btn.style.background = '#065f46';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#a7f3d0';
+      } else {
+        btn.textContent = '+ Enroll';
+        btn.style.background = '#172554';
+        btn.style.borderColor = '#2563eb';
+        btn.style.color = '#93c5fd';
+      }
+    }
+
+    function refreshPage() {
+      location.reload();
+    }
+  </script>
 </body>
 </html>
