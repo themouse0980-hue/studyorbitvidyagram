@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090512">
+<meta name="theme-color" content="#ffffff">
 <title>STUDY ORBIT 🐼 • Selection Way</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:system-ui,-apple-system,Arial,sans-serif;
-  background:#090512;color:#ffffff;
+  background:#ffffff;color:#090512;
   height:100vh;width:100vw;overflow:hidden;
   display:flex;flex-direction:column;
 }
@@ -30,16 +30,7 @@ body{
   font-size:42px;box-shadow:0 0 0 6px rgba(139,92,246,.35);
   margin-bottom:4px;
 }
-.splash-name-pill{
-  background:#ffffff;
-  color:#090512;
-  padding:6px 18px;
-  border-radius:999px;
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:1.4px;
-  box-shadow:0 6px 20px rgba(0,0,0,.35);
-}
+.splash h1{font-size:27px;color:#ffffff;letter-spacing:2px}
 .splash p{font-size:13px;color:#cbd5e1}
 .platform-pill{
   margin-top:2px;
@@ -58,43 +49,36 @@ body{
   transition:width 1s ease;
 }
 
-/* DARK PURPLE-BLACK TOP BAR */
+/* FULL-WIDTH WHITE TOP BAR WITH BLACK TITLE */
 .topbar{
   position:relative;z-index:20;
-  background:linear-gradient(135deg,#1b0b36 0%,#100722 55%,#090512 100%);
-  border-bottom:1px solid rgba(167,139,250,.28);
-  padding:11px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  box-shadow:0 6px 24px rgba(0,0,0,.45);
+  width:100%;
+  background:#ffffff;
+  border-bottom:1px solid rgba(15,23,42,.12);
+  padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
 }
 .brand-title{
   display:inline-flex;align-items:center;gap:8px;
   text-decoration:none;white-space:nowrap;
+  color:#090512;
+  font-size:15.5px;font-weight:900;letter-spacing:1.2px;
 }
 .brand-panda{
   width:28px;height:28px;border-radius:50%;
-  background:#ffffff;color:#090512;
+  background:#090512;color:#ffffff;
   display:inline-grid;place-items:center;
   font-size:16px;flex-shrink:0;
-}
-.brand-text{
-  background:#ffffff;
-  color:#090512;
-  padding:4px 11px;
-  border-radius:8px;
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:1px;
-  line-height:1.1;
 }
 .wa-pill{
   background:linear-gradient(135deg,#7c3aed,#4f46e5);
   color:#ffffff;text-decoration:none;
-  padding:8px 16px;border-radius:999px;
+  padding:8px 15px;border-radius:999px;
   border:1px solid rgba(196,181,253,.35);
-  font-size:13px;font-weight:700;
+  font-size:12.5px;font-weight:700;
   display:inline-flex;align-items:center;gap:6px;
-  box-shadow:0 4px 16px rgba(109,40,217,.35);
+  box-shadow:0 4px 14px rgba(109,40,217,.28);
   white-space:nowrap;flex-shrink:0;
 }
 .wa-pill:hover{filter:brightness(1.08)}
@@ -185,7 +169,7 @@ iframe{
 
 <div class="splash" id="splash">
   <div class="splash-logo">🐼</div>
-  <div class="splash-name-pill">𝐒𝐓𝐔𝐃𝐘 𝐎𝐑𝐁𝐈𝐓</div>
+  <h1>𝐒𝐓𝐔𝐃𝐘 𝐎𝐑𝐁𝐈𝐓</h1>
   <p>Learn • Practice • Grow</p>
   <div class="platform-pill">✦ SELECTION WAY ✦</div>
   <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
@@ -194,7 +178,7 @@ iframe{
 <header class="topbar">
   <a class="brand-title" href="https://study-orbit-eta.vercel.app/">
     <span class="brand-panda">🐼</span>
-    <span class="brand-text">𝐒𝐓𝐔𝐃𝐘 𝐎𝐑𝐁𝐈𝐓</span>
+    <span>𝐒𝐓𝐔𝐃𝐘 𝐎𝐑𝐁𝐈𝐓</span>
   </a>
   <a class="wa-pill" id="topWaLink" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener">💬 Join Whatsapp ↗</a>
 </header>
